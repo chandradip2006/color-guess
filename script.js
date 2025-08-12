@@ -13,6 +13,7 @@ function generateRGB(){
 const head=document.getElementById('color-coder');
 const body = document.querySelector('body');
 const scoreBox=document.getElementById('score');
+const maxScore=document.getElementById('max-score');
 
 let colorBox=document.getElementById('color-box');
 function startGame(){
@@ -22,6 +23,8 @@ function startGame(){
     let pos=generateRandom(0 , 5);
     let color;
     let score=Number(window.localStorage.getItem('score')??0);
+    let maxscore=Number(window.localStorage.getItem('max-score')??0);
+    maxScore.innerHTML=maxscore;
     scoreBox.innerHTML=score;
 
     for(let i=0;i<6;i++){
@@ -38,6 +41,10 @@ function startGame(){
                 // console.log('false');
             }
             scoreBox.innerHTML=Number(score)??0;
+            maxscore=Math.max(score , maxscore);
+            window.localStorage.setItem('max-score',maxscore);
+            maxScore.innerHTML=Number(window.localStorage.getItem('max-score'))??0;
+            
 
             window.localStorage.setItem('score' , score);
 
